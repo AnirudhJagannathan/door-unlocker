@@ -1,0 +1,33 @@
+# 🔒 Sensitive JSON files
+face_db.json
+authorized.json
+
+# 🐍 Python virtual environments
+.venv/
+env/
+venv/
+
+# 🐍 Python cache and compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 🚫 Build / distribution / packaging
+*.egg-info/
+dist/
+build/
+
+# 🖥️ OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# 🌐 Flask / server artifacts
+instance/
+*.log
+
+# 🛠 IDE config
+.vscode/
+.idea/

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Door Unlock QR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- use a known-working QR library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    canvas {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Door Unlock QR</h1>
+  <canvas id="qrcode"></canvas>
+  <p id="token"></p>
+
+  <script>
+    try {
+      // load or create secret (with fallback if randomUUID missing)
+      let secret = localStorage.getItem("device_secret");
+      if (!secret) {
+        if (crypto.randomUUID) {
+          secret = crypto.randomUUID();
+        } else {
+          secret = "qr-" + Math.random().toString(36).substring(2, 10);
+        }
+        localStorage.setItem("device_secret", secret);
+      }
+
+      function generateToken() {
+        return secret + ":" + Date.now();
+      }
+
+      function renderQR() {
+        const token = generateToken();
+        document.getElementById("token").textContent = token;
+
+        if (typeof QRious === "undefined") {
+          document.getElementById("token").textContent = "Error: QRious library not loaded!";
+          return;
+        }
+
+        new QRious({
+          element: document.getElementById("qrcode"),
+          value: token,
+          size: 250
+        });
+      }
+
+      renderQR();
+      setInterval(renderQR, 30000);
+    } catch (err) {
+      document.getElementById("token").textContent = "Error: " + err;
+    }
+
+    fetch("/start-validator")
+      .then(res => console.log("Validator started"))
+      .catch(err => console.error("Error starting validator:", err));
+  </script>
+</body>
+</html>
